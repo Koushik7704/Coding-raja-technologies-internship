@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InvoiceGuard — Stop Silent Supplier Price Creep at Your Restaurant</title>
+  <meta name="description" content="Automated invoice auditing for restaurants. We read every supplier invoice, catch quiet price increases, and alert you instantly. The average restaurant loses $500–2,000/month to price creep. We catch it." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#effaf3',
+              100: '#d8f2e0',
+              200: '#b3e4c5',
+              300: '#80cfa2',
+              400: '#4bb27b',
+              500: '#27965f',
+              600: '#17784b',
+              700: '#125f3d',
+              800: '#114c33',
+              900: '#0d3f2b',
+              950: '#062318',
+            },
+            ink: {
+              900: '#0b1220',
+              800: '#111a2b',
+              700: '#1c2a3f',
+            },
+            gold: '#c9a227',
+          },
+          fontFamily: {
+            sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          keyframes: {
+            'fade-up': {
+              '0%':   { opacity: '0', transform: 'translateY(16px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            'pulse-ring': {
+              '0%':   { boxShadow: '0 0 0 0 rgba(201,162,39,0.5)' },
+              '70%':  { boxShadow: '0 0 0 12px rgba(201,162,39,0)' },
+              '100%': { boxShadow: '0 0 0 0 rgba(201,162,39,0)' },
+            },
+          },
+          animation: {
+            'fade-up': 'fade-up 0.7s ease-out both',
+            'pulse-ring': 'pulse-ring 2s infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Reveal-on-scroll baseline */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    /* Subtle grid texture for hero */
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(75,178,123,0.16), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(201,162,39,0.10), transparent 40%);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-ink-900 font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+  <!-- ============ NAV ============ -->
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/80 border-b border-slate-100">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-bold text-lg text-brand-800">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white text-sm">✓</span>
+        InvoiceGuard
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#problem" class="hover:text-brand-700 transition">The Problem</a>
+        <a href="#how" class="hover:text-brand-700 transition">How It Works</a>
+        <a href="#pricing" class="hover:text-brand-700 transition">Pricing</a>
+      </div>
+      <a href="#audit" class="inline-flex items-center rounded-lg bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800 hover:-translate-y-0.5 transition">
+        Free Invoice Audit
+      </a>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section id="top" class="hero-grid relative overflow-hidden bg-gradient-to-b from-white to-brand-50">
+    <div class="max-w-6xl mx-auto px-5 pt-16 pb-20 md:pt-24 md:pb-28">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full bg-brand-100 text-brand-800 px-3 py-1 text-xs font-semibold tracking-wide uppercase animate-fade-up">
+          <span class="h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
+          For independent restaurants &amp; small groups
+        </span>
+
+        <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-extrabold leading-[1.05] tracking-tight text-ink-900 animate-fade-up">
+          Your food supplier raised prices again.
+          <span class="text-brand-700">You just didn't notice.</span>
+        </h1>
+
+        <p class="mt-6 text-lg md:text-xl text-slate-600 leading-relaxed animate-fade-up" style="animation-delay:.1s">
+          InvoiceGuard reads every supplier invoice the moment it lands, tracks the price of every line item over time, and emails you the instant a distributor sneaks in an increase. No spreadsheets. No line-by-line squinting. Just an alert that says <em>“this went up — here's what it's costing you.”</em>
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row gap-3 animate-fade-up" style="animation-delay:.2s">
+          <a href="#audit" class="inline-flex justify-center items-center rounded-xl bg-brand-700 px-7 py-4 text-base font-semibold text-white shadow-lg shadow-brand-900/10 hover:bg-brand-800 hover:-translate-y-0.5 hover:shadow-xl transition">
+            Get a Free Invoice Audit →
+          </a>
+          <a href="#how" class="inline-flex justify-center items-center rounded-xl bg-white px-7 py-4 text-base font-semibold text-brand-800 ring-1 ring-brand-200 hover:ring-brand-400 hover:-translate-y-0.5 transition">
+            See how it works
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500 animate-fade-up" style="animation-delay:.3s">
+          <span class="inline-flex items-center gap-2"><span class="text-brand-600">✓</span> No software to install</span>
+          <span class="inline-flex items-center gap-2"><span class="text-brand-600">✓</span> Works with any supplier PDF</span>
+          <span class="inline-flex items-center gap-2"><span class="text-brand-600">✓</span> Free audit, no card required</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOCIAL PROOF STRIP ============ -->
+  <section class="border-y border-slate-100 bg-white">
+    <div class="max-w-6xl mx-auto px-5 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div><p class="text-2xl font-extrabold text-brand-800">$500–2k</p><p class="text-xs text-slate-500 mt-1">Lost per month, silently</p></div>
+      <div><p class="text-2xl font-extrabold text-brand-800">5–15%</p><p class="text-xs text-slate-500 mt-1">Typical price creep per item</p></div>
+      <div><p class="text-2xl font-extrabold text-brand-800">20–50</p><p class="text-xs text-slate-500 mt-1">Invoices to check monthly</p></div>
+      <div><p class="text-2xl font-extrabold text-brand-800">&lt; 24 hrs</p><p class="text-xs text-slate-500 mt-1">From invoice to alert</p></div>
+    </div>
+  </section>
+
+  <!-- ============ THE PROBLEM ============ -->
+  <section id="problem" class="py-20 md:py-28 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="max-w-2xl reveal">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">The problem</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-ink-900">Price creep is invisible — by design.</h2>
+        <p class="mt-4 text-lg text-slate-600">Distributors don't announce increases. They just show up on the next invoice, buried among 40 other line items. By the time you feel it in your food cost, it's been bleeding for months.</p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <!-- card 1 -->
+        <div class="reveal group rounded-2xl bg-white p-7 ring-1 ring-slate-200 hover:ring-brand-300 hover:-translate-y-1 hover:shadow-lg transition">
+          <div class="h-11 w-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl group-hover:scale-110 transition">📈</div>
+          <h3 class="mt-5 text-lg font-bold text-ink-900">They raise prices between deliveries</h3>
+          <p class="mt-2 text-slate-600">Suppliers quietly bump items 5–15% with no notice. A quarter-cent here, thirty cents there — spread across your whole order sheet.</p>
+        </div>
+        <!-- card 2 -->
+        <div class="reveal group rounded-2xl bg-white p-7 ring-1 ring-slate-200 hover:ring-brand-300 hover:-translate-y-1 hover:shadow-lg transition" style="transition-delay:.05s">
+          <div class="h-11 w-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl group-hover:scale-110 transition">🧾</div>
+          <h3 class="mt-5 text-lg font-bold text-ink-900">You can't audit 50 invoices a month</h3>
+          <p class="mt-2 text-slate-600">Between prep, staff, and service, nobody's cross-checking last month's chicken price against this month's — line by line, invoice by invoice. It's impossible by hand.</p>
+        </div>
+        <!-- card 3 -->
+        <div class="reveal group rounded-2xl bg-white p-7 ring-1 ring-slate-200 hover:ring-brand-300 hover:-translate-y-1 hover:shadow-lg transition" style="transition-delay:.1s">
+          <div class="h-11 w-11 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center text-xl group-hover:scale-110 transition">💸</div>
+          <h3 class="mt-5 text-lg font-bold text-ink-900">$500–2,000 walks out the door</h3>
+          <p class="mt-2 text-slate-600">The average restaurant loses hundreds to thousands every month to increases nobody caught. On thin margins, that's the difference between a good month and a bad one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="how" class="py-20 md:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="max-w-2xl reveal">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">How it works</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-ink-900">Set it up once. Then just forward invoices.</h2>
+        <p class="mt-4 text-lg text-slate-600">No dashboards to babysit, no data entry. If you can forward an email, you're done.</p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- step 1 -->
+        <div class="reveal relative rounded-2xl bg-brand-50 p-7 ring-1 ring-brand-100">
+          <span class="absolute -top-4 left-7 h-9 w-9 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center shadow">1</span>
+          <div class="mt-3 text-2xl">📨</div>
+          <h3 class="mt-3 font-bold text-ink-900">Forward your invoices</h3>
+          <p class="mt-2 text-sm text-slate-600">Send supplier PDFs to one dedicated email — or auto-forward them. That's the only habit you need.</p>
+        </div>
+        <!-- step 2 -->
+        <div class="reveal relative rounded-2xl bg-brand-50 p-7 ring-1 ring-brand-100" style="transition-delay:.05s">
+          <span class="absolute -top-4 left-7 h-9 w-9 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center shadow">2</span>
+          <div class="mt-3 text-2xl">🤖</div>
+          <h3 class="mt-3 font-bold text-ink-900">AI reads every line item</h3>
+          <p class="mt-2 text-sm text-slate-600">It parses each PDF into products, units, and prices — no matter the supplier's format or layout.</p>
+        </div>
+        <!-- step 3 -->
+        <div class="reveal relative rounded-2xl bg-brand-50 p-7 ring-1 ring-brand-100" style="transition-delay:.1s">
+          <span class="absolute -top-4 left-7 h-9 w-9 rounded-full bg-brand-700 text-white font-bold flex items-center justify-center shadow">3</span>
+          <div class="mt-3 text-2xl">📊</div>
+          <h3 class="mt-3 font-bold text-ink-900">It compares price history</h3>
+          <p class="mt-2 text-sm text-slate-600">Every item is checked against what you paid before, so even small, sneaky increases surface immediately.</p>
+        </div>
+        <!-- step 4 -->
+        <div class="reveal relative rounded-2xl bg-brand-700 text-white p-7 ring-1 ring-brand-800" style="transition-delay:.15s">
+          <span class="absolute -top-4 left-7 h-9 w-9 rounded-full bg-gold text-ink-900 font-bold flex items-center justify-center shadow animate-pulse-ring">4</span>
+          <div class="mt-3 text-2xl">🔔</div>
+          <h3 class="mt-3 font-bold">You get an instant alert</h3>
+          <p class="mt-2 text-sm text-brand-100">A plain-English email: what went up, by how much, and what it'll cost you this month. Decide in 10 seconds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE EXAMPLE ============ -->
+  <section class="py-20 md:py-28 bg-ink-900 text-white overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-300">A real alert</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">This is what lands in your inbox.</h2>
+        <p class="mt-4 text-lg text-slate-300">No jargon, no dashboard hunting. The moment a price moves, you know — with the exact dollar impact spelled out so you can push back on your rep or switch suppliers the same day.</p>
+        <ul class="mt-6 space-y-3 text-slate-300">
+          <li class="flex gap-3"><span class="text-brand-400">✓</span> Exact old price vs. new price</li>
+          <li class="flex gap-3"><span class="text-brand-400">✓</span> Percentage jump and monthly dollar impact</li>
+          <li class="flex gap-3"><span class="text-brand-400">✓</span> Delivered before you've paid the invoice</li>
+        </ul>
+      </div>
+
+      <!-- Notification card mockup -->
+      <div class="reveal">
+        <div class="mx-auto max-w-md rounded-2xl bg-white text-ink-900 shadow-2xl ring-1 ring-black/5 overflow-hidden hover:-translate-y-1 transition">
+          <!-- header bar -->
+          <div class="flex items-center gap-3 px-5 py-4 border-b border-slate-100">
+            <div class="h-9 w-9 rounded-lg bg-brand-700 text-white flex items-center justify-center font-bold">IG</div>
+            <div class="leading-tight">
+              <p class="text-sm font-semibold">InvoiceGuard Alert</p>
+              <p class="text-xs text-slate-400">to you · just now</p>
+            </div>
+            <span class="ml-auto inline-flex items-center gap-1 rounded-full bg-red-50 text-red-600 px-2.5 py-1 text-xs font-semibold">
+              ⚠️ Price increase
+            </span>
+          </div>
+          <!-- body -->
+          <div class="px-5 py-5">
+            <p class="text-sm text-slate-500">Sysco · Invoice #48213 · Line item</p>
+            <h3 class="mt-1 text-lg font-bold">Chicken breast, boneless (40 lb case)</h3>
+
+            <div class="mt-4 flex items-end gap-3">
+              <div>
+                <p class="text-xs text-slate-400">Was</p>
+                <p class="text-xl font-semibold text-slate-400 line-through">$2.40<span class="text-sm">/lb</span></p>
+              </div>
+              <span class="text-brand-600 text-xl pb-1">→</span>
+              <div>
+                <p class="text-xs text-slate-400">Now</p>
+                <p class="text-2xl font-extrabold text-red-600">$2.68<span class="text-sm">/lb</span></p>
+              </div>
+              <span class="ml-auto rounded-lg bg-red-50 text-red-600 px-2.5 py-1 text-sm font-bold">+11.6%</span>
+            </div>
+
+            <div class="mt-5 rounded-xl bg-brand-50 border border-brand-100 px-4 py-3">
+              <p class="text-sm text-brand-900">
+                At your typical volume, that's an extra
+                <span class="font-extrabold">+$180/month</span> on this item alone.
+              </p>
+            </div>
+
+            <div class="mt-5 flex gap-2">
+              <button class="flex-1 rounded-lg bg-brand-700 text-white text-sm font-semibold py-2.5 hover:bg-brand-800 transition">Flag with rep</button>
+              <button class="flex-1 rounded-lg bg-slate-100 text-slate-700 text-sm font-semibold py-2.5 hover:bg-slate-200 transition">Dismiss</button>
+            </div>
+          </div>
+        </div>
+        <p class="text-center text-xs text-slate-400 mt-4">Illustrative example. Your alerts reflect your real invoices.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing" class="py-20 md:py-28 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="max-w-2xl mx-auto text-center reveal">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">Pricing</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-ink-900">One simple plan. Pays for itself in month one.</h2>
+        <p class="mt-4 text-lg text-slate-600">If we catch even one mid-size increase, we've already covered our own cost — usually several times over.</p>
+      </div>
+
+      <div class="mt-12 max-w-lg mx-auto reveal">
+        <div class="relative rounded-3xl bg-white ring-1 ring-slate-200 shadow-xl overflow-hidden hover:-translate-y-1 transition">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-brand-500 via-brand-700 to-gold"></div>
+          <div class="p-8 md:p-10">
+            <div class="flex items-baseline gap-2">
+              <span class="text-4xl font-extrabold text-ink-900">$300</span>
+              <span class="text-slate-500">one-time setup</span>
+            </div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="text-2xl font-bold text-brand-700">+ $150</span>
+              <span class="text-slate-500">/ month</span>
+            </div>
+
+            <div class="mt-5 rounded-xl bg-brand-50 border border-brand-100 px-4 py-3 text-sm text-brand-900 font-medium">
+              💡 Costs less than what it catches in month one.
+            </div>
+
+            <ul class="mt-7 space-y-3 text-slate-700">
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Full setup &amp; supplier onboarding — done for you</li>
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Unlimited invoices &amp; unlimited suppliers</li>
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Automatic line-item price tracking</li>
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Instant email alerts on every increase</li>
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Monthly savings summary</li>
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Direct line to me for questions — no ticket queue</li>
+              <li class="flex gap-3"><span class="text-brand-600 font-bold">✓</span> Cancel anytime, no contract</li>
+            </ul>
+
+            <a href="#audit" class="mt-8 inline-flex w-full justify-center items-center rounded-xl bg-brand-700 px-6 py-4 text-base font-semibold text-white shadow-lg hover:bg-brand-800 hover:-translate-y-0.5 transition">
+              Start with a free audit first →
+            </a>
+            <p class="mt-3 text-center text-sm text-slate-500">See what we'd catch before you pay a cent.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RISK-REVERSAL CTA ============ -->
+  <section id="audit" class="py-20 md:py-28 bg-brand-800 text-white">
+    <div class="max-w-5xl mx-auto px-5 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <p class="text-sm font-semibold uppercase tracking-wide text-brand-200">Free audit</p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight">Send me last month's invoices. I'll find the leaks.</h2>
+        <p class="mt-4 text-lg text-brand-100">I'll audit your most recent month of supplier invoices and show you every price increase hiding in them — free. You'll see exactly what it's costing you before you decide anything.</p>
+        <p class="mt-6 inline-flex items-center gap-3 rounded-xl bg-brand-900/50 px-5 py-4 text-lg font-semibold ring-1 ring-brand-600">
+          <span class="text-gold text-2xl">🛡️</span> If I find nothing, you owe nothing.
+        </p>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal">
+        <div class="rounded-2xl bg-white text-ink-900 p-7 md:p-8 shadow-2xl">
+          <h3 class="text-xl font-bold">Claim your free invoice audit</h3>
+          <p class="mt-1 text-sm text-slate-500">Takes 30 seconds. I'll reply within 24 hours.</p>
+
+          <form id="auditForm" novalidate class="mt-6 space-y-4">
+            <div>
+              <label for="name" class="block text-sm font-medium text-slate-700">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition"
+                placeholder="Jamie Rivera" />
+              <p class="error mt-1 hidden text-xs text-red-600">Please enter your name.</p>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium text-slate-700">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition"
+                placeholder="you@restaurant.com" />
+              <p class="error mt-1 hidden text-xs text-red-600">Please enter a valid email address.</p>
+            </div>
+
+            <div>
+              <label for="restaurant" class="block text-sm font-medium text-slate-700">Restaurant name</label>
+              <input id="restaurant" name="restaurant" type="text" autocomplete="organization"
+                class="mt-1 w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:border-brand-500 focus:ring-2 focus:ring-brand-200 outline-none transition"
+                placeholder="The Corner Bistro" />
+              <p class="error mt-1 hidden text-xs text-red-600">Please enter your restaurant name.</p>
+            </div>
+
+            <button type="submit"
+              class="w-full rounded-xl bg-brand-700 px-6 py-4 text-base font-semibold text-white shadow-lg hover:bg-brand-800 hover:-translate-y-0.5 transition">
+              Get my free audit →
+            </button>
+            <p class="text-center text-xs text-slate-400">No card, no commitment. Your invoices stay confidential.</p>
+          </form>
+
+          <!-- Success state -->
+          <div id="formSuccess" class="hidden text-center py-8">
+            <div class="mx-auto h-14 w-14 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-3xl">✓</div>
+            <h3 class="mt-4 text-xl font-bold text-ink-900">Thanks, I'll be in touch within 24 hours.</h3>
+            <p class="mt-2 text-slate-600">Keep an eye on your inbox — I'll send over what to forward so I can get started on your audit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink-900 text-slate-400">
+    <div class="max-w-6xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 font-bold text-lg text-white">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-700 text-white text-sm">✓</span>
+          InvoiceGuard
+        </div>
+        <p class="mt-3 text-sm max-w-xs">Automated invoice auditing that catches supplier price creep before it eats your margins.</p>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-white uppercase tracking-wide">Explore</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#problem" class="hover:text-white transition">The Problem</a></li>
+          <li><a href="#how" class="hover:text-white transition">How It Works</a></li>
+          <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+          <li><a href="#audit" class="hover:text-white transition">Free Audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-white uppercase tracking-wide">Get in touch</p>
+        <p class="mt-3 text-sm">Questions? Email me directly:</p>
+        <a href="mailto:[YOUR_EMAIL]" class="mt-1 inline-block text-brand-300 hover:text-brand-200 transition font-medium">[YOUR_EMAIL]</a>
+        <p class="mt-4 text-sm">— [YOUR_NAME]</p>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+        <p>© <span id="year"></span> InvoiceGuard by [YOUR_NAME]. All rights reserved.</p>
+        <p>Built for restaurant owners who are tired of overpaying.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal-on-scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Form validation + confirmation
+    const form = document.getElementById('auditForm');
+    const success = document.getElementById('formSuccess');
+
+    const showError = (input, show) => {
+      const msg = input.parentElement.querySelector('.error');
+      if (msg) msg.classList.toggle('hidden', !show);
+      input.classList.toggle('border-red-400', show);
+      input.classList.toggle('focus:ring-red-200', show);
+    };
+
+    const isValidEmail = (val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const restaurant = document.getElementById('restaurant');
+
+      const nameBad = name.value.trim() === '';
+      const emailBad = !isValidEmail(email.value);
+      const restBad = restaurant.value.trim() === '';
+
+      showError(name, nameBad);
+      showError(email, emailBad);
+      showError(restaurant, restBad);
+
+      if (nameBad || emailBad || restBad) {
+        // focus first bad field
+        (nameBad ? name : emailBad ? email : restaurant).focus();
+        return;
+      }
+
+      // Front-end only: swap form for confirmation.
+      // To collect leads for real, wire this form to Formspree or your backend.
+      form.classList.add('hidden');
+      success.classList.remove('hidden');
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Clear error state as the user fixes a field
+    ['name', 'email', 'restaurant'].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => showError(el, false));
+    });
+  </script>
+</body>
+</html>
